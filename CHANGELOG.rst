@@ -62,6 +62,11 @@ New DebOps roles
 General
 '''''''
 
+- The new :command:`debops checklist` subcommand manages operational checklists
+  written as Markdown files with task items. Users can create their own
+  checklists and work on them through copies. See :ref:`checklists` for the
+  details.
+
 - Journal records emitted by the :command:`debops` command now carry
   a ``[project:view]`` prefix which names the project directory and
   the infrastructure view of the operation, so entries from
@@ -184,8 +189,9 @@ General
   host groups, templates, macros, tags and encryption settings defined in
   the Ansible inventory. Objects added to the host in Zabbix by other means
   are preserved. List entries in the ``absent`` state remove the host from
-  a host group, unlink a template, or remove a macro or a tag. On hosts
-  without IPv4 the host interface uses the default IPv6 address.
+  a host group, or remove a macro or a tag. The role uses modules from the
+  ``community.zabbix`` Ansible collection. On hosts without IPv4 the host
+  interface uses the default IPv6 address.
 
 Changed
 ~~~~~~~
@@ -360,6 +366,11 @@ General
   contained values from host facts or lookups, for example in the
   :ref:`debops.telegraf` role. Such "unsafe" strings are now converted to
   plain strings before serialization.
+
+:ref:`debops.gitlab_runner` role
+''''''''''''''''''''''''''''''''
+
+- Corrected options which configure Docker containers used by the runner.
 
 :ref:`debops.nginx` role
 ''''''''''''''''''''''''
